@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>共享創意對對碰 (Deluxe Edition)</title>
+  <style>
+    :root {
+      /* 溫潤奶油色調系統 */
+      --bg-cream: #faf5ee;
+      --bg-cream-dark: #eee0cb;
+      --bg-surface: #ffffff;
+      --cream-card: #fffdfa;
+      --cream-border: #e8d7c0;
+
+      /* 文字排版 */
+      --text-main: #423020;
+      --text-sub: #6e553f;
+      --text-muted: #967d67;
+
+      /* 焦糖暖金色彩 */
+      --accent-warm: #d97736;
+      --accent-gold: #e29547;
+      --accent-soft: #fef5ea;
+      --accent-border: #f8cf9b;
+
+      /* CC 條款主題色系 */
+      --color-by: #92400e;
+      --bg-by: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+      --border-by: #facc15;
+
+      --color-nc: #166534;
+      --bg-nc: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      --border-nc: #4ade80;
+
+      --color-sa: #075985;
+      --bg-sa: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      --border-sa: #38bdf8;
+
+      --color-nd: #9f1239;
+      --bg-nd: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+      --border-nd: #fb7185;
+
+      /* 等級配色 */
+      --rank-s: #f59e0b;
+      --rank-a: #10b981;
+      --rank-b: #3b82f6;
+      --rank-c: #8b5cf6;
+
+      /* 柔和微陰影 */
+      --shadow-sm: 0 4px 14px rgba(120, 85, 55, 0.08);
+      --shadow-md: 0 10px 28px rgba(120, 85, 55, 0.12);
+      --shadow-lg: 0 20px 48px rgba(90, 60, 35, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#e5d1b8 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* =========================================
+       1. 遊戲首頁 (Landing Screen)
+       ========================================= */
+    .landing-screen {
+      width: 100%;
+      background: var(--cream-card);
+      border: 2px solid var(--cream-border);
+      border-radius: 32px;
+      padding: 44px 32px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      color: var(--accent-warm);
+      border: 1.5px solid var(--accent-border);
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .main-title {
+      font-size: 2.35rem;
+      color: var(--text-main);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .main-desc {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      max-width: 540px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .terms-preview {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .term-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .term-by { background: #fef9c3; color: var(--color-by); border: 1.5px solid var(--border-by); }
+    .term-nc { background: #dcfce7; color: var(--color-nc); border: 1.5px solid var(--border-nc); }
+    .term-sa { background: #e0f2fe; color: var(--color-sa); border: 1.5px solid var(--border-sa); }
+    .term-nd { background: #ffe4e6; color: var(--color-nd); border: 1.5px solid var(--border-nd); }
+
+    .mode-cards-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .mode-select-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--cream-border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-select-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 14px 30px rgba(217, 119, 54, 0.18);
+    }
+
+    .mode-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mode-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      border: 1px solid var(--accent-border);
+    }
+
+    .mode-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mode-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-warm);
+    }
+
+    .mode-features {
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .mode-features li::before {
+      content: "✦ ";
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    .btn-start-mode {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-warm));
+      color: white;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(217, 119, 54, 0.28);
+      transition: transform 0.2s;
+    }
+
+    .mode-select-card:hover .btn-start-mode {
+      transform: scale(1.02);
+    }
+
+    /* =========================================
+       2. 遊戲主舞台 (Game Screen)
+       ========================================= */
+    .game-screen {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.4s ease;
+      position: relative;
+    }
+
+    .top-nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--cream-border);
+      border-radius: 14px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .btn-home:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .current-mode-tag {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 7px 16px;
+      background: #f4ecdc;
+      color: var(--text-main);
+      border-radius: 20px;
+      border: 1px solid var(--cream-border);
+    }
+
+    /* 狀態儀表板 */
+    .dashboard {
+      display: flex;
+      gap: 24px;
+      background: var(--bg-surface);
+      padding: 12px 30px;
+      border-radius: 22px;
+      border: 1.5px solid var(--cream-border);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-item {
+      text-align: center;
+      min-width: 82px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--accent-warm);
+    }
+
+    /* 動態橫幅提示列 */
+    .alert-banner {
+      min-height: 42px;
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      padding: 8px 20px;
+      border-radius: 16px;
+      background: var(--cream-card);
+      border: 1px solid var(--cream-border);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .alert-banner.mismatch {
+      background: #fff8eb;
+      color: #b45309;
+      border-color: #fde68a;
+      animation: pulseAlert 0.4s ease;
+    }
+
+    .alert-banner.shake {
+      color: #991b1b;
+      background: #fee2e2;
+      border-color: #fca5a5;
+      animation: shake 0.45s ease-in-out;
+    }
+
+    @keyframes pulseAlert {
+      0% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    /* =========================================
+       3. 精緻 3D 卡牌網格與洗牌動效
+       ========================================= */
+    .grid-container {
+      display: grid;
+      gap: 16px;
+      width: 100%;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .grid-easy {
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 720px;
+    }
+
+    .grid-hard {
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 760px;
+    }
+
+    .card {
+      aspect-ratio: 3 / 4;
+      perspective: 1200px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.34, 1.35, 0.64, 1);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card:hover:not(.flipped):not(.matched) .card-inner {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(180, 130, 80, 0.2);
+    }
+
+    .card.flipped .card-inner,
+    .card.matched .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card.matched .card-front {
+      border: 2.5px solid #34d399;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+
+    /* 🌀 洗牌旋渦動效 (Shuffle Animation) */
+    .card.shuffling .card-inner {
+      animation: shuffleMagic 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes shuffleMagic {
+      0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      30% {
+        transform: scale(0.65) rotate(15deg) translateY(-20px);
+        opacity: 0.6;
+        filter: blur(1px);
+      }
+      60% {
+        transform: scale(0.65) rotate(-15deg) translateY(20px);
+        opacity: 0.6;
+        filter: blur(1px);
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+        filter: blur(0px);
+      }
+    }
+
+    /* 洗牌浮水印提示 */
+    .shuffle-overlay-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(66, 48, 32, 0.92);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shuffle-overlay-text.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* 正背面公用屬性 */
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    /* 卡牌背面：典雅法式徽章風 */
+    .card-back {
+      background: linear-gradient(145deg, #fffcf8 0%, #faecd7 100%);
+      border: 2px solid #e2c6a6;
+      z-index: 2;
+      transform: rotateY(0deg);
+    }
+
+    .card-back::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1.5px dashed #dcb288;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .card-back-pattern {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffaf3 0%, #f4e3cd 100%);
+      border: 2px solid #e1c099;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(120, 85, 55, 0.12);
+      margin-bottom: 8px;
+    }
+
+    .card-back-svg {
+      width: 32px;
+      height: 32px;
+      fill: #a67c52;
+    }
+
+    .card-back-text {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #926a45;
+      letter-spacing: 2px;
+    }
+
+    /* 卡牌正面：精細向量圖騰與漸變背景 */
+    .card-front {
+      background: var(--bg-surface);
+      border: 2px solid var(--cream-border);
+      transform: rotateY(180deg);
+      z-index: 1;
+      position: relative;
+    }
+
+    .card-badge-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .type-BY .card-badge-circle { background: var(--bg-by); border: 2px solid var(--border-by); }
+    .type-NC .card-badge-circle { background: var(--bg-nc); border: 2px solid var(--border-nc); }
+    .type-SA .card-badge-circle { background: var(--bg-sa); border: 2px solid var(--border-sa); }
+    .type-ND .card-badge-circle { background: var(--bg-nd); border: 2px solid var(--border-nd); }
+
+    .cc-vector-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .card-code {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .card-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-en-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #b59b84;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================
+       4. 彈窗 Modal（題目考核 & 鼓勵系統）
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(50, 36, 24, 0.52);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fffdfa;
+      border: 2px solid #ecd3b7;
+      border-radius: 30px;
+      max-width: 550px;
+      width: 100%;
+      padding: 32px 28px;
+      box-shadow: 0 24px 50px rgba(50, 36, 24, 0.25);
+      animation: popUp 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent-warm);
+      border: 1px solid var(--accent-border);
+    }
+
+    .encourage-quote {
+      font-size: 0.86rem;
+      color: #926d48;
+      font-style: italic;
+    }
+
+    .modal-question {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .options-list.tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .opt-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--cream-border);
+      color: var(--text-main);
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .options-list.tf-grid .opt-btn {
+      text-align: center;
+      font-size: 1.15rem;
+      padding: 16px;
+    }
+
+    .opt-btn:hover {
+      background: #faf2e6;
+      border-color: #dfbf99;
+      transform: translateY(-2px);
+    }
+
+    .opt-btn.correct-opt {
+      background: #ecfdf5 !important;
+      border-color: #34d399 !important;
+      color: #166534 !important;
+      font-weight: 800;
+    }
+
+    .opt-btn.wrong-opt {
+      background: #fef2f2 !important;
+      border-color: #f87171 !important;
+      color: #991b1b !important;
+    }
+
+    .feedback-box {
+      font-size: 0.95rem;
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: none;
+      line-height: 1.55;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .feedback-box.pass {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1.5px solid #bbf7d0;
+    }
+
+    .feedback-box.fail {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1.5px solid #fecdd3;
+    }
+
+    .feedback-encourage {
+      font-weight: 800;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .modal-foot-btn {
+      display: none;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-warm));
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 119, 54, 0.28);
+    }
+
+    /* =========================================
+       5. 結算通關視窗（含翻牌次數等級評定）
+       ========================================= */
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(50, 36, 24, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .win-overlay.active {
+      display: flex;
+    }
+
+    .win-box {
+      background: #fffdf9;
+      border: 2px solid #ebd4ba;
+      border-radius: 32px;
+      max-width: 500px;
+      width: 100%;
+      padding: 36px 30px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: popUp 0.35s ease;
+    }
+
+    /* 等級徽章展示區 */
+    .rank-container {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rank-badge-shield {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: white;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .rank-s { background: linear-gradient(135deg, #f59e0b, #d97706); border: 3px solid #fde68a; }
+    .rank-a { background: linear-gradient(135deg, #10b981, #059669); border: 3px solid #a7f3d0; }
+    .rank-b { background: linear-gradient(135deg, #3b82f6, #2563eb); border: 3px solid #bfdbfe; }
+    .rank-c { background: linear-gradient(135deg, #8b5cf6, #7c3aed); border: 3px solid #ddd6fe; }
+
+    .rank-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .rank-stars {
+      color: #f59e0b;
+      font-size: 1.1rem;
+      margin-top: 2px;
+    }
+
+    .win-praise {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-warm);
+      line-height: 1.5;
+      background: #fbf5ec;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1px solid #eee1d0;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .win-stats {
+      background: #ffffff;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 1.5px solid var(--cream-border);
+      width: 100%;
+      margin-bottom: 24px;
+      line-height: 1.8;
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .win-btn-group {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-act {
+      flex: 1;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s;
+    }
+
+    .btn-replay {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-warm));
+      color: white;
+      box-shadow: 0 4px 15px rgba(217, 119, 54, 0.3);
+    }
+
+    .btn-back-menu {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--cream-border);
+      color: var(--text-main);
+    }
+
+    .btn-act:hover {
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 680px) {
+      .mode-cards-container { grid-template-columns: 1fr; }
+      .grid-easy { grid-template-columns: repeat(2, 1fr); }
+      .grid-hard { grid-template-columns: repeat(3, 1fr); }
+      .main-title { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- =========================================
+         1. 獨立首頁 (Landing Screen)
+         ========================================= -->
+    <div class="landing-screen" id="landingScreen">
+      <div class="brand-badge">☕ 科技教育 · 智產小達人</div>
+      <h1 class="main-title">共享創意對對碰</h1>
+      <p class="main-desc">配對創用 CC 核心授權元素，破解真實生活問答情境！考驗記憶力與法規思維，爭取 S 級最高榮譽評定！</p>
+
+      <!-- 條款標籤預覽 -->
+      <div class="terms-preview">
+        <div class="term-pill term-by">👤 BY 姓名標示</div>
+        <div class="term-pill term-nc">💲 NC 非商業性</div>
+        <div class="term-pill term-sa">🔂 SA 相同方式分享</div>
+        <div class="term-pill term-nd">🚫 ND 禁止改作</div>
+      </div>
+
+      <!-- 難度選擇區 -->
+      <div class="mode-cards-container">
+        <!-- 入門級 -->
+        <div class="mode-select-card" onclick="startGameWithMode('easy')">
+          <div>
+            <div class="mode-card-header">
+              <div class="mode-icon-box">🌱</div>
+              <div>
+                <div class="mode-name">入門級挑戰</div>
+                <div class="mode-sub">概念破冰 · 是非題</div>
+              </div>
+            </div>
+            <ul class="mode-features">
+              <li>4 種條款各 2 張（共 8 張牌）</li>
+              <li>翻開 2 張相同卡片即可解鎖考核</li>
+              <li>題型：<strong>是非題（O/X 二選一）</strong></li>
+              <li>評級標竿：翻牌 ≤ 10 次即可榮獲 S 級！</li>
+            </ul>
+          </div>
+          <button class="btn-start-mode">進入入門模式 ➔</button>
+        </div>
+
+        <!-- 進階級 -->
+        <div class="mode-select-card" onclick="startGameWithMode('hard')">
+          <div>
+            <div class="mode-card-header">
+              <div class="mode-icon-box">🚀</div>
+              <div>
+                <div class="mode-name">進階級挑戰</div>
+                <div class="mode-sub">深度實戰 · 4 選 1</div>
+              </div>
+            </div>
+            <ul class="mode-features">
+              <li>4 種條款各 3 張（共 12 張牌）</li>
+              <li>必須翻出 3 張相同卡片達成三重連鎖</li>
+              <li>題型：<strong>商業/開源深度情境題（4選1）</strong></li>
+              <li>評級標竿：翻牌 ≤ 16 次榮登 S 級宗師！</li>
+            </ul>
+          </div>
+          <button class="btn-start-mode">進入進階模式 ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================
+         2. 遊戲主舞台 (Game Screen)
+         ========================================= -->
+    <div class="game-screen" id="gameScreen">
+
+      <!-- 頂部導航 -->
+      <div class="top-nav">
+        <button class="btn-home" onclick="goToHome()">🏠 返回首頁選單</button>
+        <div class="current-mode-tag" id="currentModeTag">🌱 入門級模式</div>
+      </div>
+
+      <!-- 狀態儀表板 -->
+      <div class="dashboard">
+        <div class="stat-item">
+          <div class="stat-label">累積得分</div>
+          <div class="stat-val" id="score">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">已配對組數</div>
+          <div class="stat-val" id="matchedCount">0 / 4</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">翻牌次數</div>
+          <div class="stat-val" id="flips">0</div>
+        </div>
+      </div>
+
+      <!-- 動態提示橫幅 -->
+      <div class="alert-banner" id="banner">點擊卡片翻開，找出相同的 CC 條款！</div>
+
+      <!-- 3D 卡牌網格 -->
+      <div class="grid-container grid-easy" id="grid"></div>
+
+      <!-- 洗牌特效浮水印 -->
+      <div class="shuffle-overlay-text" id="shuffleOverlay">
+        <span>🌀</span> 剩餘卡片動態重新洗牌中...
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 答題考核彈窗 -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-badge" id="modalBadge">CC 授權情境題</div>
+        <div class="encourage-quote" id="modalQuote">✨ 相信自己的直 DEFAULT！</div>
+      </div>
+      <div class="modal-question" id="modalQuestion">題目載入中...</div>
+      <div class="options-list" id="modalOptions"></div>
+      <div class="feedback-box" id="modalFeedback"></div>
+      <button class="modal-foot-btn" id="modalNextBtn">繼續挑戰</button>
+    </div>
+  </div>
+
+  <!-- 結算評級彈窗 -->
+  <div class="win-overlay" id="winModal">
+    <div class="win-box">
+      <!-- 等級徽章 -->
+      <div class="rank-container">
+        <div class="rank-badge-shield" id="rankShield">S</div>
+        <div class="rank-title" id="rankTitle">知識產權宗師</div>
+        <div class="rank-stars" id="rankStars">★★★★★</div>
+      </div>
+
+      <div class="win-praise" id="winPraise">你的直覺與記憶力完美結合，堪稱數位創作時代的最佳守護者！</div>
+
+      <div class="win-stats" id="winSummary"></div>
+
+      <div class="win-btn-group">
+        <button class="btn-act btn-replay" onclick="initGame()">再玩一局</button>
+        <button class="btn-act btn-back-menu" onclick="goToHome()">回到首頁</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 4 大 CC 條款精細向量圖示與定義
+    const CC_TYPES = {
+      BY: {
+        code: "BY",
+        name: "姓名標示",
+        en: "Attribution",
+        colorVar: "--color-by",
+        svg: `<svg class="cc-vector-icon" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>`
+      },
+      NC: {
+        code: "NC",
+        name: "非商業性",
+        en: "NonCommercial",
+        colorVar: "--color-nc",
+        svg: `<svg class="cc-vector-icon" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v12M15 9.5a3 3 0 0 0-3-2.5c-1.7 0-3 1-3 2.5s1.3 2.5 3 2.5 3 1 3 2.5-1.3 2.5-3 2.5a3 3 0 0 1-3-2.5"></path>
+                <line x1="4.5" y1="4.5" x2="19.5" y2="19.5" stroke="#166534" stroke-width="2.2"></line>
+              </svg>`
+      },
+      SA: {
+        code: "SA",
+        name: "相同方式分享",
+        en: "ShareAlike",
+        colorVar: "--color-sa",
+        svg: `<svg class="cc-vector-icon" viewBox="0 0 24 24" fill="none" stroke="#075985" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 12a4 4 0 1 1 4 4H7"></path>
+                <polyline points="10 19 7 16 10 13"></polyline>
+              </svg>`
+      },
+      ND: {
+        code: "ND",
+        name: "禁止改作",
+        en: "NoDerivatives",
+        colorVar: "--color-nd",
+        svg: `<svg class="cc-vector-icon" viewBox="0 0 24 24" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="8" y1="10" x2="16" y2="10"></line>
+                <line x1="8" y1="14" x2="16" y2="14"></line>
+              </svg>`
+      }
+    };
+
+    // 翻牌不相符時的隨機鼓勵金句
+    const PRAISE_MISMATCH = [
+      "🍃 沒關係！這兩張的位置記下來，下一步就穩了！",
+      "💡 慢慢來～每一次翻牌都是大腦構建版權地圖的重要拼圖！",
+      "✨ 保持節奏！你離鎖定正確的 CC 條款只差一步！",
+      "☕ 喝口水深呼吸，你的直覺正在變得越來越敏銳！",
+      "🌱 探索過程本身就是收穫，下一組一定能順利配對！",
+      "🎯 記住卡牌位置，好獵手總是在耐心觀察中抓住勝機！"
+    ];
+
+    // 答對題目的正向讚美庫
+    const PRAISE_CORRECT = [
+      "太厲害了！你對版權條款的法律實務理解極為透徹！",
+      "精準無誤！懂得尊重原創與共享精神的同學最有魅力！",
+      "直覺敏銳、思維周密！知識產權小達人非你莫屬！",
+      "答得太漂亮了！原創作者看到你的選擇也會由衷感謝！",
+      "滿分思維！在數位創作的世界裡，你就是最好的版權守護者！"
+    ];
+
+    // 答錯題目的暖心安慰庫
+    const COMFORT_WRONG = [
+      "別氣餒！大師也是在一次次失誤中釐清法理界限的，深呼吸再戰！",
+      "沒關係！掌握了這個生活細節，下次同樣情境一定難不倒你！",
+      "只差一點點！剩餘卡片正在重新排列，換個策略繼續出發！",
+      "每一次洗牌都是全新的起跑線，相信自己，穩紮穩打！"
+    ];
+
+    // 完整題庫：入門是非題 / 進階四選一
+    const QUESTION_BANK = {
+      easy: {
+        BY: [
+          {
+            q: "小華在課堂報告投影片中引用了一張【CC BY】的攝影作品，他在投影片結尾清楚附上了原作者姓名與照片出處連結。請問這是否合規？",
+            options: ["O 正確（合法合規）", "X 錯誤（違規侵權）"],
+            ans: 0,
+            explain: "【BY 姓名標示】的核心要求就是以合理方式註明原作者姓名與出處來源，小華的做法完全合法合規。"
+          },
+          {
+            q: "阿明認為：只要自己是學生做功課、完全不收錢，使用【CC BY】的素材時就可以省略原作者名字。這說法正確嗎？",
+            options: ["O 正確", "X 錯誤"],
+            ans: 1,
+            explain: "無論是否營利，【BY 姓名標示】是創用 CC 最基礎且必須履行的義務，只要引用就必須署名！"
+          }
+        ],
+        NC: [
+          {
+            q: "志豪將一張【CC BY-NC】授權的精美插畫印成明信片，在校慶園遊會上收費販賣賺取班會基金。請問這符合 NC（非商業性）規定嗎？",
+            options: ["O 符合規定", "X 違規侵權"],
+            ans: 1,
+            explain: "NC 禁止任何直接或間接收取商業利潤的行為，公開收費售賣已構成商業營利，屬於違規！"
+          },
+          {
+            q: "小麗在自己完全免費、無任何廣告的個人心得網誌中，使用了【CC BY-NC】授權的插圖，請問這是被允許的嗎？",
+            options: ["O 允許使用", "X 嚴格禁止"],
+            ans: 0,
+            explain: "無收費且無廣告利益的個人非營利分享，完全符合【NC 非商業性】的合法範疇。"
+          }
+        ],
+        SA: [
+          {
+            q: "阿強修改了一份【CC BY-SA】的簡報範本，他可以將修改後的新版本宣佈為「版權所有，未經許可嚴禁轉載」嗎？",
+            options: ["O 可以", "X 不可以"],
+            ans: 1,
+            explain: "SA（相同方式分享）具備傳承互惠特性，衍生創作必須以完全相同的條款對外開放。"
+          },
+          {
+            q: "小英翻譯了一張【CC BY-SA】的資訊圖表為繁體中文版，並同樣以【CC BY-SA】標記後免費分享給同學，這是合規的做法嗎？",
+            options: ["O 是的，完全合規", "X 否，構成侵權"],
+            ans: 0,
+            explain: "衍生翻譯作品同樣採用 SA 協議分享，完美體現了「相同方式分享」的共享互惠精神。"
+          }
+        ],
+        ND: [
+          {
+            q: "阿倫下載了一首標註為【CC BY-ND】的純音樂，他將音樂剪輯了高潮段落並重混加上重低音節奏做成新歌，這違反了 ND 嗎？",
+            options: ["O 違反 ND 條款", "X 符合 ND 條款"],
+            ans: 0,
+            explain: "ND（禁止改作）嚴禁任何剪輯、重混、變奏或加工二創，必須維持原貌分享。"
+          },
+          {
+            q: "美美把一篇【CC BY-ND】的好文章原汁原味、不刪改任何字句地轉載到班級布告欄並署名作者，這是允許的嗎？",
+            options: ["O 允許分享", "X 嚴格禁止"],
+            ans: 0,
+            explain: "在不改動內容的前提下完整原樣傳播分享，完全符合 ND 條款的授權意旨。"
+          }
+        ]
+      },
+      hard: {
+        BY: [
+          {
+            q: "身為擁有 10 萬訂閱的 YouTube 創作者，若想在開啟廣告分成的影片中使用【CC BY】授權配樂，以下何者是唯一合法途徑？",
+            options: [
+              "只要在影片資訊欄清楚載明曲名、作者姓名及 CC 授權協議連結即可合法使用",
+              "必須取得原作者親筆簽名授權書，單純在資訊欄標註出處無效",
+              "CC BY 只允許純個人非營利影片使用，商業營利頻道一律禁止",
+              "只要背景音樂音量調低至 -20dB 以下，就算合理使用無需署名"
+            ],
+            ans: 0,
+            explain: "CC BY 本身允許商業用途，創作者只需履行核心義務——標註作者姓名、授權類型與來源連結即可！"
+          }
+        ],
+        NC: [
+          {
+            q: "某非營利慈善機構開發了一款免費公益教學 App，但 App 介面底部放置了聯播網廣告以貼補伺服器維護費。此時在 App 內使用【CC BY-NC】圖示是否構成侵權？",
+            options: [
+              "不構成，因為該機構在法律上屬於非營利慈善團體",
+              "構成侵權，放置廣告賺取收益屬於商業變現行為，抵觸 NC 原則",
+              "不構成，只要每日廣告收益低於 HK$500 均屬合理補貼",
+              "不構成，只要圖示尺寸不超過螢幕像素 10% 就不受約束"
+            ],
+            ans: 1,
+            explain: "商業利益不限於實體商品買賣，透過廣告流量獲取金錢補貼同樣屬於商業營利範疇，抵觸 NC 限制。"
+          }
+        ],
+        SA: [
+          {
+            q: "工程師在開源社群下載了一段採用【CC BY-SA】的圖像濾鏡演算法。他將其融入自己的商業程式並打算封裝閉源在 App Store 標價販賣，這是否合法？",
+            options: [
+              "合法，因為演算法已被他重構改寫超過 50%",
+              "不合法，SA 規定任何修改衍生代碼必須開源且採用相同授權協議釋出",
+              "合法，只要他把利潤的 10% 捐贈給開源基金會即可閉源",
+              "不合法，但只要他不寫在說明手冊裡就不會被發現"
+            ],
+            ans: 1,
+            explain: "SA 具備著名的「Copyleft 互惠特性」，強制任何衍生作品必須維持相同的開放協議釋出，不得私自閉源！"
+          }
+        ],
+        ND: [
+          {
+            q: "設計師看到一幅插畫採用【CC BY-ND】授權，他非常喜歡其線條，於是用設計軟體加上夢幻水彩濾鏡並調整色調作為新書封面，這做法是否合規？",
+            options: [
+              "合規，因為調色和濾鏡屬於設計師個人的二次創作風格",
+              "違規，ND 明確禁止任何改編、調色、變更比例或二次創作加工",
+              "合規，只要他在封面邊角以微小字體標明原畫家姓名即可",
+              "合規，只要該書籍定價不超過印刷成本就算合理非營利"
+            ],
+            ans: 1,
+            explain: "NoDerivatives（禁止改作）意味著作品是不可分割的整體，任何調色、濾鏡加工皆屬違法改作！"
+          }
+        ]
+      }
+    };
+
+    // 遊戲狀態變量
+    let currentDifficulty = 'easy'; // 'easy' 或 'hard'
+    let cards = [];
+    let flippedCards = [];
+    let matchedGroupCount = 0;
+    let score = 0;
+    let flips = 0;
+    let lockBoard = false;
+    let pendingCards = [];
+
+    // DOM 節點引用
+    const landingScreen = document.getElementById("landingScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const currentModeTag = document.getElementById("currentModeTag");
+
+    const gridEl = document.getElementById("grid");
+    const scoreEl = document.getElementById("score");
+    const matchedCountEl = document.getElementById("matchedCount");
+    const flipsEl = document.getElementById("flips");
+    const bannerEl = document.getElementById("banner");
+    const shuffleOverlay = document.getElementById("shuffleOverlay");
+
+    const quizModalEl = document.getElementById("quizModal");
+    const modalBadgeEl = document.getElementById("modalBadge");
+    const modalQuoteEl = document.getElementById("modalQuote");
+    const modalQuestionEl = document.getElementById("modalQuestion");
+    const modalOptionsEl = document.getElementById("modalOptions");
+    const modalFeedbackEl = document.getElementById("modalFeedback");
+    const modalNextBtnEl = document.getElementById("modalNextBtn");
+
+    const winModalEl = document.getElementById("winModal");
+    const rankShieldEl = document.getElementById("rankShield");
+    const rankTitleEl = document.getElementById("rankTitle");
+    const rankStarsEl = document.getElementById("rankStars");
+    const winPraiseEl = document.getElementById("winPraise");
+    const winSummaryEl = document.getElementById("winSummary");
+
+    // 模式啟動
+    function startGameWithMode(mode) {
+      currentDifficulty = mode;
+      landingScreen.style.display = "none";
+      gameScreen.style.display = "flex";
+
+      if (mode === 'easy') {
+        currentModeTag.innerText = "🌱 入門級模式 (8張 · 是非題)";
+        gridEl.className = "grid-container grid-easy";
+      } else {
+        currentModeTag.innerText = "🚀 進階級模式 (12張 · 4選1)";
+        gridEl.className = "grid-container grid-hard";
+      }
+
+      initGame();
+    }
+
+    // 回到首頁
+    function goToHome() {
+      quizModalEl.classList.remove("active");
+      winModalEl.classList.remove("active");
+      gameScreen.style.display = "none";
+      landingScreen.style.display = "flex";
+    }
+
+    // 初始化/重設單局
+    function initGame() {
+      matchedGroupCount = 0;
+      score = 0;
+      flips = 0;
+      lockBoard = false;
+      flippedCards = [];
+      pendingCards = [];
+
+      scoreEl.innerText = score;
+      matchedCountEl.innerText = "0 / 4";
+      flipsEl.innerText = flips;
+      bannerEl.innerText = currentDifficulty === 'easy' 
+        ? "🌱 入門模式：點擊卡片翻開，找出 2 張相同的 CC 條款！" 
+        : "🚀 進階模式：翻出 3 張相同卡片達成三重連鎖考核！";
+      bannerEl.className = "alert-banner";
+
+      quizModalEl.classList.remove("active");
+      winModalEl.classList.remove("active");
+
+      const countPerType = (currentDifficulty === 'easy') ? 2 : 3;
+      const types = ["BY", "NC", "SA", "ND"];
+      cards = [];
+      let idCounter = 1;
+
+      types.forEach(typeKey => {
+        for (let i = 0; i < countPerType; i++) {
+          cards.push({
+            id: idCounter++,
+            typeKey: typeKey,
+            matched: false,
+            flipped: false
+          });
+        }
+      });
+
+      shuffleArray(cards);
+      renderGrid();
+    }
+
+    // 洗牌算法
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    // 渲染卡牌 DOM（精緻背面盾牌 + 正面向量徽章）
+    function renderGrid() {
+      gridEl.innerHTML = "";
+      cards.forEach((card, index) => {
+        const typeInfo = CC_TYPES[card.typeKey];
+        const cardEl = document.createElement("div");
+        cardEl.className = `card type-${card.typeKey} ${card.flipped ? "flipped" : ""} ${card.matched ? "matched" : ""}`;
+        cardEl.dataset.index = index;
+
+        cardEl.innerHTML = `
+          <div class="card-inner">
+            <!-- 背面：典雅浮雕盾牌 -->
+            <div class="card-face card-back">
+              <div class="card-back-pattern">
+                <svg class="card-back-svg" viewBox="0 0 24 24">
+                  <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.93c-3.86-1.12-6.8-4.9-6.98-9.43.74-.29 1.76-.5 2.98-.5 1.58 0 3.02.39 4 1.07.98-.68 2.42-1.07 4-1.07 1.22 0 2.24.21 2.98.5-.18 4.53-3.12 8.31-6.98 9.43z"/>
+                </svg>
+              </div>
+              <div class="card-back-text">CC 條款</div>
+            </div>
+            <!-- 正面：精緻向量圖標與標籤 -->
+            <div class="card-face card-front">
+              <div class="card-badge-circle">
+                ${typeInfo.svg}
+              </div>
+              <div class="card-code">${typeInfo.code}</div>
+              <div class="card-name">${typeInfo.name}</div>
+              <div class="card-en-sub">${typeInfo.en}</div>
+            </div>
+          </div>
+        `;
+
+        cardEl.addEventListener("click", () => handleCardClick(index));
+        gridEl.appendChild(cardEl);
+      });
+    }
+
+    // 處理卡牌點擊翻轉
+    function handleCardClick(index) {
+      if (lockBoard) return;
+      const card = cards[index];
+
+      if (card.flipped || card.matched) return;
+
+      card.flipped = true;
+      flippedCards.push({ card, index });
+      flips++;
+      flipsEl.innerText = flips;
+      updateCardDOM(index);
+
+      const targetCount = (currentDifficulty === 'easy') ? 2 : 3;
+
+      if (flippedCards.length === targetCount) {
+        lockBoard = true;
+        checkMatchGroup();
+      }
+    }
+
+    function updateCardDOM(index) {
+      const cardEl = gridEl.children[index];
+      const card = cards[index];
+      if (!cardEl) return;
+
+      if (card.flipped) {
+        cardEl.classList.add("flipped");
+      } else {
+        cardEl.classList.remove("flipped");
+      }
+      if (card.matched) {
+        cardEl.classList.add("matched");
+      }
+    }
+
+    // 檢查翻開的卡片是否全部一致
+    function checkMatchGroup() {
+      const firstType = flippedCards[0].card.typeKey;
+      const isAllSame = flippedCards.every(item => item.card.typeKey === firstType);
+
+      if (isAllSame) {
+        const typeInfo = CC_TYPES[firstType];
+        bannerEl.innerText = `🎯 成功翻出一組【${typeInfo.name} (${typeInfo.code})】！答對情境題即可鎖定得分！`;
+        bannerEl.className = "alert-banner";
+        pendingCards = [...flippedCards];
+
+        setTimeout(() => {
+          showQuizModal(firstType);
+        }, 500);
+      } else {
+        // 翻錯牌時：隨機給出暖心鼓勵句子
+        const randomMismatchPraise = PRAISE_MISMATCH[Math.floor(Math.random() * PRAISE_MISMATCH.length)];
+        bannerEl.innerText = randomMismatchPraise;
+        bannerEl.className = "alert-banner mismatch";
+
+        setTimeout(() => {
+          flippedCards.forEach(item => {
+            item.card.flipped = false;
+            updateCardDOM(item.index);
+          });
+          flippedCards = [];
+          lockBoard = false;
+        }, 950);
+      }
+    }
+
+    // 呼出考核視窗
+    function showQuizModal(typeKey) {
+      const qPool = QUESTION_BANK[currentDifficulty][typeKey];
+      const qData = qPool[Math.floor(Math.random() * qPool.length)];
+      const typeInfo = CC_TYPES[typeKey];
+
+      modalBadgeEl.innerText = `${typeInfo.name} (${typeInfo.code}) 實務考核`;
+      modalQuoteEl.innerText = currentDifficulty === 'easy' ? "💡 認真判斷是非真偽！" : "🔍 仔細分析最佳方案！";
+      modalQuestionEl.innerText = qData.q;
+      modalOptionsEl.innerHTML = "";
+      modalFeedbackEl.className = "feedback-box";
+      modalFeedbackEl.style.display = "none";
+      modalNextBtnEl.style.display = "none";
+
+      if (currentDifficulty === 'easy') {
+        modalOptionsEl.className = "options-list tf-grid";
+      } else {
+        modalOptionsEl.className = "options-list";
+      }
+
+      qData.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerText = optText;
+        btn.addEventListener("click", () => handleAnswerSelect(optIdx, qData.ans, qData.explain));
+        modalOptionsEl.appendChild(btn);
+      });
+
+      quizModalEl.classList.add("active");
+    }
+
+    // 判定答題正誤
+    function handleAnswerSelect(selectedIdx, correctIdx, explain) {
+      const allBtns = modalOptionsEl.querySelectorAll(".opt-btn");
+      allBtns.forEach(b => b.style.pointerEvents = "none");
+
+      const isCorrect = selectedIdx === correctIdx;
+
+      if (isCorrect) {
+        allBtns[selectedIdx].classList.add("correct-opt");
+        const randomPraise = PRAISE_CORRECT[Math.floor(Math.random() * PRAISE_CORRECT.length)];
+        modalFeedbackEl.innerHTML = `
+          <span class="feedback-encourage">🎉 ${randomPraise}</span>
+          <strong>解析：</strong>${explain}
+        `;
+        modalFeedbackEl.className = "feedback-box show pass";
+        modalNextBtnEl.innerText = "🌟 領取積分並鎖定卡片";
+        modalNextBtnEl.style.display = "block";
+
+        modalNextBtnEl.onclick = () => {
+          quizModalEl.classList.remove("active");
+          resolveCorrectAnswer();
+        };
+      } else {
+        allBtns[selectedIdx].classList.add("wrong-opt");
+        allBtns[correctIdx].classList.add("correct-opt");
+        const randomComfort = COMFORT_WRONG[Math.floor(Math.random() * COMFORT_WRONG.length)];
+        modalFeedbackEl.innerHTML = `
+          <span class="feedback-encourage">💪 ${randomComfort}</span>
+          <strong>正確解析：</strong>${explain}<br>
+          <span style="font-size:0.85rem; color:#b91c1c;">（提示：場上未配對的剩餘卡片將觸發旋渦特效重新洗牌！）</span>
+        `;
+        modalFeedbackEl.className = "feedback-box show fail";
+        modalNextBtnEl.innerText = "🔄 重組牌局，再接再厲！";
+        modalNextBtnEl.style.display = "block";
+
+        modalNextBtnEl.onclick = () => {
+          quizModalEl.classList.remove("active");
+          resolveWrongAnswerWithEffect();
+        };
+      }
+    }
+
+    // 答對邏輯
+    function resolveCorrectAnswer() {
+      pendingCards.forEach(item => {
+        item.card.matched = true;
+        updateCardDOM(item.index);
+      });
+
+      const addScore = (currentDifficulty === 'easy') ? 100 : 150;
+      score += addScore;
+      matchedGroupCount++;
+      scoreEl.innerText = score;
+      matchedCountEl.innerText = `${matchedGroupCount} / 4`;
+
+      bannerEl.innerText = `✨ 恭喜掌握【${CC_TYPES[pendingCards[0].card.typeKey].name}】！+${addScore}分！`;
+      bannerEl.className = "alert-banner";
+
+      flippedCards = [];
+      pendingCards = [];
+      lockBoard = false;
+
+      if (matchedGroupCount === 4) {
+        setTimeout(showWinScreenWithRank, 500);
+      }
+    }
+
+    // 🌀 答錯邏輯：觸發旋渦聚散洗牌特效
+    function resolveWrongAnswerWithEffect() {
+      // 1. 將本輪翻開的卡片重置為背面
+      pendingCards.forEach(item => {
+        item.card.flipped = false;
+        updateCardDOM(item.index);
+      });
+
+      // 2. 顯示洗牌特效浮水印
+      shuffleOverlay.classList.add("show");
+      bannerEl.innerText = "🌀 答錯囉！剩餘未配對的卡片正在旋轉洗牌重組...";
+      bannerEl.className = "alert-banner shake";
+
+      // 3. 獲取所有未配對的 DOM 元素加上洗牌動畫
+      const cardElements = gridEl.querySelectorAll(".card:not(.matched)");
+      cardElements.forEach(el => el.classList.add("shuffling"));
+
+      // 4. 動態重新洗牌
+      setTimeout(() => {
+        const remainingCards = cards.filter(c => !c.matched);
+        shuffleArray(remainingCards);
+
+        let remIdx = 0;
+        cards = cards.map(c => {
+          if (c.matched) {
+            return c;
+          } else {
+            const fresh = remainingCards[remIdx++];
+            fresh.flipped = false;
+            return fresh;
+          }
+        });
+
+        // 重新渲染並平穩回位
+        renderGrid();
+        shuffleOverlay.classList.remove("show");
+
+        flippedCards = [];
+        pendingCards = [];
+        lockBoard = false;
+      }, 850);
+    }
+
+    // 🏆 結算通關：翻牌次數等級評定系統
+    function showWinScreenWithRank() {
+      let rank = "S";
+      let rankClass = "rank-s";
+      let title = "";
+      let stars = "";
+      let praise = "";
+
+      if (currentDifficulty === 'easy') {
+        // 入門級 8 張牌（理論最佳為 8 次翻牌）
+        if (flips <= 10) {
+          rank = "S"; rankClass = "rank-s";
+          title = "知識產權宗師";
+          stars = "★★★★★";
+          praise = "神級記憶與卓越敏銳度！你對創用 CC 核心條款的理解已達至臻境地！";
+        } else if (flips <= 14) {
+          rank = "A"; rankClass = "rank-a";
+          title = "合規先鋒達人";
+          stars = "★★★★☆";
+          praise = "思維敏捷、沉著冷靜！你能在最少失誤下精準辨析所有授權規則！";
+        } else if (flips <= 20) {
+          rank = "B"; rankClass = "rank-b";
+          title = "熱心探索新星";
+          stars = "★★★☆☆";
+          praise = "表現亮眼！每一次的翻牌嘗試都為你累積了扎實豐富的實戰經驗！";
+        } else {
+          rank = "C"; rankClass = "rank-c";
+          title = "堅毅不懈學徒";
+          stars = "★★☆☆☆";
+          praise = "百折不撓、堅持到底就是勝利！你已經成功跨越所有難題，完全掌握核心要領！";
+        }
+      } else {
+        // 進階級 12 張牌（理論最佳為 12 次翻牌）
+        if (flips <= 16) {
+          rank = "S"; rankClass = "rank-s";
+          title = "法規領航宗師";
+          stars = "★★★★★";
+          praise = "太不可思議了！面對複雜的三重連鎖與深度商業題，依然展現出統治級的記憶與法理功力！";
+        } else if (flips <= 24) {
+          rank = "A"; rankClass = "rank-a";
+          title = "資深合規專家";
+          stars = "★★★★☆";
+          praise = "出類拔萃！面對各類情境題皆能從容不迫，堪稱數位創作時代的最佳法規守護者！";
+        } else if (flips <= 34) {
+          rank = "B"; rankClass = "rank-b";
+          title = "實戰進階先鋒";
+          stars = "★★★☆☆";
+          praise = "穩紮穩打！在洗牌考驗中展現了頑強的適應力，成功收穫滿滿的專業知識！";
+        } else {
+          rank = "C"; rankClass = "rank-c";
+          title = "勇氣探索者";
+          stars = "★★☆☆☆";
+          praise = "面對重重洗牌與深度考核始終不言放棄，這份毅力就是成為頂尖高手最好的基石！";
+        }
+      }
+
+      // 更新結算 DOM
+      rankShieldEl.innerText = rank;
+      rankShieldEl.className = `rank-badge-shield ${rankClass}`;
+      rankTitleEl.innerText = title;
+      rankStarsEl.innerText = stars;
+      winPraiseEl.innerText = praise;
+
+      const modeLabel = (currentDifficulty === 'easy') ? "🌱 入門是非題模式 (8張)" : "🚀 進階情境四選一模式 (12張)";
+
+      winSummaryEl.innerHTML = `
+        挑戰關卡：<strong>${modeLabel}</strong><br>
+        累計翻牌：<strong style="color:var(--text-main); font-size:1.15rem;">${flips}</strong> 次<br>
+        榮譽積分：<strong style="color:var(--accent-warm); font-size:1.25rem;">${score}</strong> 分<br>
+        考核評定：榮獲 <strong>${rank} 級【${title}】</strong> 認證徽章！
+      `;
+
+      winModalEl.classList.add("active");
+    }
+  </script>
+</body>
+</html>
